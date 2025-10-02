@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Test</title>
+    <style>
+        body { 
+            background: #800000; 
+            color: white; 
+            font-family: Arial, sans-serif; 
+            padding: 2rem; 
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        audio {
+            width: 100%;
+            margin: 2rem 0;
+        }
+        .debug {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Audio File Test</h1>
+        <p>Testing if the Kabi voice audio file loads and plays correctly:</p>
+        
+        <audio id="test-audio" controls preload="metadata">
+            <source src="kabi-voice.mp3" type="audio/mpeg">
+            <source src="kabi-voice.mp3" type="audio/mp3">
+            <p>Your browser does not support the audio element.</p>
+        </audio>
+        
+        <div class="debug" id="debug-info">
+            <strong>Debug Information:</strong><br>
+        </div>
+        
+        <p><a href="kabi-voice.mp3" download style="color: white;">Download audio file directly</a></p>
+    </div>
+
+    <script>
+        const audio = document.getElementById('test-audio');
+        const debug = document.getElementById('debug-info');
+        
+        function log(message) {
+            debug.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+        }
+        
+        audio.addEventListener('loadstart', () => log('Started loading audio file'));
+        audio.addEventListener('loadedmetadata', () => log(`Audio metadata loaded. Duration: ${Math.round(audio.duration)} seconds`));
+        audio.addEventListener('canplay', () => log('Audio can start playing'));
+        audio.addEventListener('canplaythrough', () => log('Audio fully loaded and ready'));
+        audio.addEventListener('error', (e) => log(`ERROR: ${e.target.error?.message || 'Unknown audio error'}`));
+        audio.addEventListener('play', () => log('Audio started playing'));
+        audio.addEventListener('pause', () => log('Audio paused'));
+        
+        // Try to load the audio
+        log('Attempting to load audio file...');
+        audio.load();
+    </script>
+</body>
+</html>
